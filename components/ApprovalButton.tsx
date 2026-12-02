@@ -1,9 +1,9 @@
 'use client';
 
-import { useConduitApproval } from '@/hooks/useConduitApproval';
+import { useMultisendApproval } from '@/hooks/useMultisendApproval';
 
 export function ApprovalButton() {
-  const { isApproved, isChecking, approve, isApproving } = useConduitApproval();
+  const { isApproved, direct, isChecking, approve, isApproving } = useMultisendApproval();
 
   if (isChecking) {
     return (
@@ -16,7 +16,7 @@ export function ApprovalButton() {
   if (isApproved) {
     return (
       <p className="text-xs uppercase tracking-wider opacity-60">
-        Conduit Approved
+        {direct ? 'Smart account: no approval needed' : 'Multisend approved'}
       </p>
     );
   }
@@ -29,7 +29,7 @@ export function ApprovalButton() {
         hover:bg-normies-dark hover:text-normies-light dark:hover:bg-normies-light dark:hover:text-normies-darker transition-colors
         disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
     >
-      {isApproving ? 'Approving...' : 'Approve Transfer'}
+      {isApproving ? 'Approving...' : 'Approve Multisend'}
     </button>
   );
 }

@@ -12,7 +12,7 @@ import { TransactionStatus } from '@/components/TransactionStatus';
 import { NFTFilters } from '@/components/NFTFilters';
 import { useNFTs } from '@/hooks/useNFTs';
 import { useRarityNormies } from '@/hooks/useRarityNormies';
-import { useConduitApproval } from '@/hooks/useConduitApproval';
+import { useMultisendApproval } from '@/hooks/useMultisendApproval';
 import { useTransfer } from '@/hooks/useTransfer';
 import { createEmptyNormieFilters, filterNormieIds } from '@/lib/rarity';
 import type { NFT } from '@/types/nft';
@@ -20,7 +20,7 @@ import type { NFT } from '@/types/nft';
 export default function Home() {
   const { isConnected } = useAccount();
   const { data: nfts, isLoading: nftsLoading, error: nftsError, refetch: refetchNFTs } = useNFTs();
-  const { isApproved } = useConduitApproval();
+  const { isApproved } = useMultisendApproval();
   const { status, sendAllToOne, sendToMultiple, reset, ready } = useTransfer();
 
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -145,7 +145,7 @@ export default function Home() {
             MULTI-SEND
           </h2>
           <p className="text-xs uppercase tracking-[0.3em] opacity-60">
-            Send multiple Normies NFTs using the OpenSea Conduit
+            Send multiple Normies NFTs in one transaction
           </p>
           <div className="border border-normies-dark dark:border-normies-light p-6 max-w-md mx-auto mt-8">
             <p className="text-sm uppercase tracking-wider opacity-60">

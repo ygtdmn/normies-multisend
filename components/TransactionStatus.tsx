@@ -16,7 +16,9 @@ export function TransactionStatus({ status, onReset }: TransactionStatusProps) {
         <div className="flex items-center gap-3">
           <div className="w-4 h-4 border-2 border-normies-dark dark:border-normies-light border-t-transparent animate-spin" />
           <span className="text-xs uppercase tracking-wider">
-            Signing order {status.current} of {status.total}...
+            {status.total > 1
+              ? `Confirm in your wallet (${status.current} of ${status.total})...`
+              : 'Confirm in your wallet...'}
           </span>
         </div>
       )}
@@ -36,15 +38,17 @@ export function TransactionStatus({ status, onReset }: TransactionStatusProps) {
             Transfer successful
           </p>
           <div className="flex gap-3">
-            <a
-              href={`https://etherscan.io/tx/${status.txHash}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-normies-dark dark:border-normies-light px-3 py-1.5 text-xs uppercase tracking-wider
-                hover:bg-normies-dark hover:text-normies-light dark:hover:bg-normies-light dark:hover:text-normies-darker transition-colors"
-            >
-              View on Etherscan
-            </a>
+            {status.txHash && (
+              <a
+                href={`https://etherscan.io/tx/${status.txHash}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-normies-dark dark:border-normies-light px-3 py-1.5 text-xs uppercase tracking-wider
+                  hover:bg-normies-dark hover:text-normies-light dark:hover:bg-normies-light dark:hover:text-normies-darker transition-colors"
+              >
+                View on Etherscan
+              </a>
+            )}
             <button
               onClick={onReset}
               className="border border-normies-dark dark:border-normies-light px-3 py-1.5 text-xs uppercase tracking-wider

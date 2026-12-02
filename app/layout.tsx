@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Normies Multi-Send",
-  description: "Batch transfer Normies ERC721C NFTs via OpenSea Conduit",
+  description: "Batch transfer Normies ERC721C NFTs in one transaction",
   icons: { icon: "/favicon.png" },
 };
 
