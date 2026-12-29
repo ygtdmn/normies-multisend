@@ -15,6 +15,7 @@ overrides:
   zod@<4.6.6: ^4.6.6
   stream-json@<3.6.0: ^3.6.0
   uuid@<11.1.1: ^11.1.1
+  cuer@<0.0.4: ^0.0.4
 
 patchedDependencies:
   query-string@7.1.3:
@@ -1957,8 +1958,8 @@ packages:
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
 
-  cuer@0.0.3:
-    resolution: {integrity: sha512-f/UNxRMRCYtfLEGECAViByA3JNflZImOk11G9hwSd+44jvzrc99J35u5l+fbdQ2+ZG441GvOpaeGYBmWquZsbQ==}
+  cuer@0.0.4:
+    resolution: {integrity: sha512-QZaIBLvdZVNtR2xp6cclysR/jWFXqpETbnT0+EtxZ+CO8vCZoLO2V6euN92GaBNUDUQvaDdLOYWrhDwH8gw4sg==}
     peerDependencies:
       react: '>=18'
       react-dom: '>=18'
@@ -4769,7 +4770,7 @@ snapshots:
       '@vanilla-extract/dynamic': 2.1.5
       '@vanilla-extract/sprinkles': 1.6.5(@vanilla-extract/css@1.20.1)
       clsx: 2.1.1
-      cuer: 0.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
+      cuer: 0.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-remove-scroll: 2.7.2(@types/react@19.3.0)(react@19.3.1)
@@ -6815,7 +6816,7 @@ snapshots:
 
   csstype@3.2.3: {}
 
-  cuer@0.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3):
+  cuer@0.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3):
     dependencies:
       qr: 0.7.2
       react: 19.3.1
